@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divya H.L. | Computer Science Engineering Student</title>
+  <meta name="description" content="Portfolio of Divya H.L., 3rd-year B.E. Computer Science and Engineering student at Rajeev Institute of Technology, Hassan. Web development, Python and AI/ML." />
+  <meta name="theme-color" content="#FAF5EE" id="themeMeta" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+</head>
+<body>
+  <div class="lamp-glow" id="lampGlow" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="progress" id="progress"></div>
+
+  <!-- Left-side interactive hanging bulb theme toggle -->
+  <button type="button" class="hanging-bulb" id="bulbToggle" aria-label="Toggle dark mode" aria-pressed="false" title="Click to switch Dark / Night Mode">
+    <span class="bulb-mount" aria-hidden="true"></span>
+    <span class="bulb-cord" aria-hidden="true"></span>
+    <span class="bulb-assembly" aria-hidden="true">
+      <svg class="bulb-svg" viewBox="0 0 64 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- brass socket -->
+        <rect x="22" y="2" width="20" height="11" rx="3" fill="#B68B55" stroke="#6E4E2B" stroke-width="1.5"/>
+        <rect x="24" y="13" width="16" height="5" rx="1.5" fill="#9A7241"/>
+        <line x1="23" y1="7" x2="41" y2="7" stroke="#E0BD86" stroke-width="1.2" opacity="0.7"/>
+        <line x1="24" y1="15.5" x2="40" y2="15.5" stroke="#D9B37A" stroke-width="1" opacity="0.6"/>
+        <!-- glass bulb -->
+        <path class="bulb-glass" d="M32 18C18.7 18 8 28.7 8 42C8 50.6 12.6 58.1 19.5 62.3C21.8 63.7 23.2 66.2 23.2 68.9V70H40.8V68.9C40.8 66.2 42.2 63.7 44.5 62.3C51.4 58.1 56 50.6 56 42C56 28.7 45.3 18 32 18Z" stroke-width="2"/>
+        <!-- subtle glass shine -->
+        <path class="bulb-shine" d="M18 38C18.5 31 23 26 29 24.5" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- filament -->
+        <path class="bulb-filament" d="M27 68V49L23 41C24.5 39 26.5 39 27.5 41.5L32 37L36.5 41.5C37.5 39 39.5 39 41 41L37 49V68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- base screw -->
+        <rect x="23" y="69" width="18" height="4" rx="2" fill="#8C6D46"/>
+      </svg>
+      <span class="bulb-halo"></span>
+      <span class="pull-chain"><i></i></span>
+    </span>
+    <span class="bulb-label" id="bulbLabel">Dark Mode</span>
+  </button>
+
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">&lt;Divya<span>/&gt;</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certificates</a>
+      <a href="#downloads">Downloads</a>
+      <a href="assets/Divya_HL_Resume.pdf" download="Divya_HL_Resume.pdf" class="nav-resume">Resume</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow fade-in" style="--d:.1s">Hello, I'm</p>
+          <h1 class="hero-name fade-in" style="--d:.3s">Divya <span class="grad">H.L.</span></h1>
+          <p class="typing fade-in" style="--d:.5s"><span id="typed"></span><span class="cursor">|</span></p>
+          <p class="tagline fade-in" style="--d:.7s">Turning ideas into clean, useful and user-friendly web experiences &mdash; one project at a time.</p>
+          <p class="intro fade-in" style="--d:.8s">3rd-year B.E. Computer Science and Engineering student at Rajeev Institute of Technology, Hassan. Looking for internship and entry-level opportunities.</p>
+          <div class="btn-row fade-in" style="--d:1s">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            <a href="assets/Divya_HL_Resume.pdf" download="Divya_HL_Resume.pdf" class="btn btn-gold">&#11015; Download Resume</a>
+          </div>
+          <div class="socials fade-in" style="--d:1.15s">
+            <a href="https://www.linkedin.com/in/divya-hl-702974377" target="_blank" rel="noopener noreferrer" class="social-btn linkedin" aria-label="Connect on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <span>Connect on LinkedIn</span>
+            </a>
+            <a href="https://github.com/divyahl098-divi" target="_blank" rel="noopener noreferrer" class="social-btn github" aria-label="View GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span>View GitHub</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual fade-in" style="--d:.6s">
+          <canvas id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="mini-cube-wrap" aria-hidden="true">
+            <div class="mini-cube">
+              <span class="f1">&lt;/&gt;</span>
+              <span class="f2">AI</span>
+              <span class="f3">Py</span>
+              <span class="f4">3D</span>
+              <span class="f5">JS</span>
+              <span class="f6">CSS</span>
+            </div>
+          </div>
+          <div class="photo-wrap tilt">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <div class="photo-glow"></div>
+            <div class="polaroid-frame">
+              <img src="images/divya.jpg" alt="Portrait of Divya H.L." />
+              <span class="polaroid-caption">Divya H.L. &middot; RIT Hassan &#10024;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>01.</span> About Me</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>I'm a third-year Computer Science and Engineering student at Rajeev Institute of Technology, Hassan, with hands-on experience building web projects using HTML, CSS, JavaScript, JSON and browser Local Storage.</p>
+            <p>I enjoy turning ideas into working applications, and I'm building a strong foundation in programming fundamentals and problem-solving. Along the way I've been learning Python and exploring Artificial Intelligence and Machine Learning, including taking part in a hackathon on building AI agents.</p>
+            <p>I'm looking for an internship or entry-level opportunity where I can build real-world engineering skills and contribute to practical, user-focused solutions.</p>
+            <div class="chips">
+              <span class="chip">Willingness to learn</span>
+              <span class="chip">Analytical thinking</span>
+              <span class="chip">Adaptability</span>
+              <span class="chip">Practical problem-solving</span>
+            </div>
+          </div>
+          <div class="about-cards reveal">
+            <div class="stat tilt"><strong data-count="3" data-suffix="rd">3rd</strong><span>Year B.E. CSE</span></div>
+            <div class="stat tilt"><strong data-count="2">2</strong><span>Web Projects</span></div>
+            <div class="stat tilt"><strong data-count="4">4</strong><span>Certificates</span></div>
+            <div class="stat tilt"><strong data-count="2028">2028</strong><span>Graduation</span></div>
+          </div>
+        </div>
+        <div class="interests reveal">
+          <h3>Career Interests</h3>
+          <div class="interest-grid">
+            <div class="interest tilt"><i>&lt;/&gt;</i><span>Software Development</span></div>
+            <div class="interest tilt"><i>Py</i><span>Python Development</span></div>
+            <div class="interest tilt"><i>AI</i><span>Artificial Intelligence</span></div>
+            <div class="interest tilt"><i>ML</i><span>Machine Learning</span></div>
+            <div class="interest tilt"><i>{ }</i><span>Web Development</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="section alt">
+      <div class="container">
+        <h2 class="section-title reveal"><span>02.</span> Education</h2>
+        <div class="timeline reveal">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="card tilt">
+              <span class="tag">Currently studying &middot; 3rd Year</span>
+              <h3>Bachelor of Engineering (B.E.) &ndash; Computer Science and Engineering</h3>
+              <p class="muted">Rajeev Institute of Technology (RIT), Hassan, Karnataka</p>
+              <p class="muted">Expected Graduation: <strong data-count="2028">2028</strong></p>
+            </div>
+          </div>
+        </div>
+        <h3 class="sub-title reveal">Internships</h3>
+        <div class="card notice reveal">
+          <p>No internship completed yet &mdash; I'm actively <strong>seeking my first internship</strong> in software development, Python, web development or AI/ML.</p>
+          <a href="#contact" class="btn btn-primary small">Offer an Opportunity</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>03.</span> Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card tilt reveal">
+            <div class="skill-icon">&lt;/&gt;</div>
+            <h3>Programming &amp; Web</h3>
+            <div class="chips"><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          </div>
+          <div class="skill-card tilt reveal">
+            <div class="skill-icon">{ }</div>
+            <h3>Data &amp; Storage</h3>
+            <div class="chips"><span class="chip">JSON</span><span class="chip">Browser Local Storage</span></div>
+          </div>
+          <div class="skill-card tilt reveal">
+            <div class="skill-icon">&#9881;</div>
+            <h3>Tools</h3>
+            <div class="chips"><span class="chip">Visual Studio Code</span></div>
+          </div>
+          <div class="skill-card tilt reveal">
+            <div class="skill-icon">&#9883;</div>
+            <h3>Concepts</h3>
+            <div class="chips"><span class="chip">Programming fundamentals</span><span class="chip">Problem-solving</span><span class="chip">Web application development</span><span class="chip">Responsive UI design</span><span class="chip">Rule-based logic</span></div>
+          </div>
+        </div>
+        <p class="muted center reveal">Languages spoken: Kannada, English</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section alt">
+      <div class="container">
+        <h2 class="section-title reveal"><span>04.</span> Projects</h2>
+        <div class="projects-grid">
+          <article class="project tilt reveal">
+            <div class="project-top"><span class="folder">&#128193;</span><span class="tag">Academic / Personal</span></div>
+            <h3>College Enquiry Desk</h3>
+            <p class="subtitle">Rule-Based College Enquiry Chatbot</p>
+            <ul>
+              <li>Rule-based chatbot that answers student queries about courses, fees, admissions, scholarships, hostel facilities and placements.</li>
+              <li>Keyword-based response logic matches user questions to relevant information.</li>
+              <li>Clickable topic buttons alongside a free-text input for quick and flexible interaction.</li>
+              <li>Responsive, user-friendly interface for different screen sizes.</li>
+            </ul>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+            <a class="link" href="https://github.com/divyahl098-divi" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </article>
+          <article class="project tilt reveal">
+            <div class="project-top"><span class="folder">&#127891;</span><span class="tag">Academic / Personal</span></div>
+            <h3>EduPath</h3>
+            <p class="subtitle">Student Career and Education Pathway Guidance System</p>
+            <ul>
+              <li>Guidance application concept for learners after 10th standard and 2nd PUC.</li>
+              <li>Planned inputs such as qualification, marks, interests and preferred field to recommend relevant education and career pathways.</li>
+              <li>Applied JSON and browser Local Storage in the project design for structured data handling and persistence.</li>
+            </ul>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">JSON</span><span class="chip">Local Storage</span></div>
+            <a class="link" href="https://github.com/divyahl098-divi" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & ACHIEVEMENTS -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>05.</span> Certifications &amp; Achievements</h2>
+        <p class="muted center reveal">Courses completed and hackathons / events participated in. Click any certificate to preview it full size or download a copy.</p>
+        <div class="filters reveal"><button class="filter active" data-f="all">All</button><button class="filter" data-f="Certification">Certification</button><button class="filter" data-f="Hackathon">Hackathons</button></div>
+        <div class="board">
+          <figure class="pin cert reveal" style="--r:-2deg" data-full="images/certificates/cert-html5.png" data-file="Divya_HL_HTML5_Certificate.png">
+            <span class="push"></span>
+            <img src="images/certificates/cert-html5.png" alt="HTML5 &ndash; The Language certificate" loading="lazy" />
+            <figcaption>
+              <span class="tag gold">Certification</span>
+              <h4>HTML5 &ndash; The Language</h4>
+              <p>Course Completion &middot; Infosys Springboard &middot; 16 Nov 2026</p>
+              <div class="cert-actions">
+                <button type="button" class="save js-open-cert">&#128278; View</button>
+                <a class="save download-btn" href="images/certificates/cert-html5.png" download="Divya_HL_HTML5_Certificate.png">&#11015; Download</a>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="pin note yellow reveal" style="--r:3deg"><span class="tape"></span><h4>Currently exploring</h4><p>Python &middot; AI agents &middot; Machine Learning &middot; Building cleaner web apps</p></div>
+          <figure class="pin cert reveal" style="--r:2deg" data-full="images/certificates/cert-malnad-aiml.jpg" data-file="Divya_HL_AUTOMATHON_2.0_AI_Agents.jpg">
+            <span class="push"></span>
+            <img src="images/certificates/cert-malnad-aiml.jpg" alt="AUTOMATHON 2.0 &ndash; Building AI Agents certificate" loading="lazy" />
+            <figcaption>
+              <span class="tag gold">Hackathon</span>
+              <h4>AUTOMATHON 2.0 &ndash; Building AI Agents</h4>
+              <p>Participation &middot; Dept. of CSE (AI &amp; ML), Malnad College of Engineering, Hassan &middot; 11&ndash;12 Nov 2026</p>
+              <div class="cert-actions">
+                <button type="button" class="save js-open-cert">&#128278; View</button>
+                <a class="save download-btn" href="images/certificates/cert-malnad-aiml.jpg" download="Divya_HL_AUTOMATHON_2.0_AI_Agents.jpg">&#11015; Download</a>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="pin note mint reveal" style="--r:-3deg"><span class="tape"></span><h4>&#10024; 4 certificates</h4><p>1 course completed and 3 hackathon / event participations in November 2026.</p></div>
+          <figure class="pin cert reveal" style="--r:-1.5deg" data-full="images/certificates/cert-gsa-automathon.jpg" data-file="Divya_HL_AUTOMATHON_2.0_GSA.jpg">
+            <span class="push"></span>
+            <img src="images/certificates/cert-gsa-automathon.jpg" alt="AUTOMATHON 2.0 certificate" loading="lazy" />
+            <figcaption>
+              <span class="tag gold">Hackathon</span>
+              <h4>AUTOMATHON 2.0</h4>
+              <p>Participation &middot; Google Student Ambassador Program 2026, Malnad College of Engineering &middot; 11&ndash;12 Nov 2026</p>
+              <div class="cert-actions">
+                <button type="button" class="save js-open-cert">&#128278; View</button>
+                <a class="save download-btn" href="images/certificates/cert-gsa-automathon.jpg" download="Divya_HL_AUTOMATHON_2.0_GSA.jpg">&#11015; Download</a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="pin cert reveal" style="--r:2.5deg" data-full="images/certificates/cert-codestorm.png" data-file="Divya_HL_CODESTORM_2026.png">
+            <span class="push"></span>
+            <img src="images/certificates/cert-codestorm.png" alt="CODESTORM 2026 certificate" loading="lazy" />
+            <figcaption>
+              <span class="tag gold">Hackathon</span>
+              <h4>CODESTORM 2026</h4>
+              <p>Participation &middot; GDG on Campus, Rajeev Institute of Technology &middot; 18 Nov 2026</p>
+              <div class="cert-actions">
+                <button type="button" class="save js-open-cert">&#128278; View</button>
+                <a class="save download-btn" href="images/certificates/cert-codestorm.png" download="Divya_HL_CODESTORM_2026.png">&#11015; Download</a>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="pin note violet reveal" style="--r:-2deg"><span class="tape"></span><h4>&#127919; Goal</h4><p>Software, Python, Web &amp; AI/ML internships.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section id="downloads" class="section alt">
+      <div class="container">
+        <h2 class="section-title reveal"><span>06.</span> Downloads</h2>
+        <p class="muted center reveal">Download my latest resume and verified course &amp; hackathon certificates directly.</p>
+        <div class="download-featured card reveal">
+          <div class="dl-meta">
+            <div class="dl-icon gold">&#128196;</div>
+            <div>
+              <span class="tag gold">Resume &middot; PDF</span>
+              <h3>Divya H.L. &ndash; Resume</h3>
+              <p class="muted">B.E. Computer Science &amp; Engineering student &middot; Skills, projects &amp; certifications summary.</p>
+            </div>
+          </div>
+          <a href="assets/Divya_HL_Resume.pdf" download="Divya_HL_Resume.pdf" class="btn btn-gold">&#11015; Download Resume</a>
+        </div>
+        <h3 class="sub-title reveal">Certificates</h3>
+        <div class="download-grid">
+          <article class="download-card tilt reveal">
+            <div class="dl-thumb"><img src="images/certificates/cert-html5.png" alt="HTML5 &ndash; The Language thumbnail" loading="lazy" /></div>
+            <div class="dl-body">
+              <div class="dl-badges"><span class="tag gold">Certification</span><span class="fmt">PNG</span></div>
+              <h4>HTML5 &ndash; The Language</h4>
+              <p class="muted">Infosys Springboard &middot; 16 Nov 2026</p>
+              <div class="dl-actions">
+                <button type="button" class="btn btn-ghost small js-preview-cert" data-full="images/certificates/cert-html5.png" data-file="Divya_HL_HTML5_Certificate.png" data-title="HTML5 – The Language">Preview</button>
+                <a href="images/certificates/cert-html5.png" download="Divya_HL_HTML5_Certificate.png" class="btn btn-primary small">&#11015; Download</a>
+              </div>
+            </div>
+          </article>
+          <article class="download-card tilt reveal">
+            <div class="dl-thumb"><img src="images/certificates/cert-malnad-aiml.jpg" alt="AUTOMATHON 2.0 &ndash; Building AI Agents thumbnail" loading="lazy" /></div>
+            <div class="dl-body">
+              <div class="dl-badges"><span class="tag gold">Hackathon</span><span class="fmt">JPG</span></div>
+              <h4>AUTOMATHON 2.0 &ndash; Building AI Agents</h4>
+              <p class="muted">Dept. of CSE (AI &amp; ML), MCE Hassan &middot; 11&ndash;12 Nov 2026</p>
+              <div class="dl-actions">
+                <button type="button" class="btn btn-ghost small js-preview-cert" data-full="images/certificates/cert-malnad-aiml.jpg" data-file="Divya_HL_AUTOMATHON_2.0_AI_Agents.jpg" data-title="AUTOMATHON 2.0 – Building AI Agents">Preview</button>
+                <a href="images/certificates/cert-malnad-aiml.jpg" download="Divya_HL_AUTOMATHON_2.0_AI_Agents.jpg" class="btn btn-primary small">&#11015; Download</a>
+              </div>
+            </div>
+          </article>
+          <article class="download-card tilt reveal">
+            <div class="dl-thumb"><img src="images/certificates/cert-gsa-automathon.jpg" alt="AUTOMATHON 2.0 thumbnail" loading="lazy" /></div>
+            <div class="dl-body">
+              <div class="dl-badges"><span class="tag gold">Hackathon</span><span class="fmt">JPG</span></div>
+              <h4>AUTOMATHON 2.0</h4>
+              <p class="muted">Google Student Ambassador Program &middot; 11&ndash;12 Nov 2026</p>
+              <div class="dl-actions">
+                <button type="button" class="btn btn-ghost small js-preview-cert" data-full="images/certificates/cert-gsa-automathon.jpg" data-file="Divya_HL_AUTOMATHON_2.0_GSA.jpg" data-title="AUTOMATHON 2.0">Preview</button>
+                <a href="images/certificates/cert-gsa-automathon.jpg" download="Divya_HL_AUTOMATHON_2.0_GSA.jpg" class="btn btn-primary small">&#11015; Download</a>
+              </div>
+            </div>
+          </article>
+          <article class="download-card tilt reveal">
+            <div class="dl-thumb"><img src="images/certificates/cert-codestorm.png" alt="CODESTORM 2026 thumbnail" loading="lazy" /></div>
+            <div class="dl-body">
+              <div class="dl-badges"><span class="tag gold">Hackathon</span><span class="fmt">PNG</span></div>
+              <h4>CODESTORM 2026</h4>
+              <p class="muted">GDG on Campus, RIT Hassan &middot; 18 Nov 2026</p>
+              <div class="dl-actions">
+                <button type="button" class="btn btn-ghost small js-preview-cert" data-full="images/certificates/cert-codestorm.png" data-file="Divya_HL_CODESTORM_2026.png" data-title="CODESTORM 2026">Preview</button>
+                <a href="images/certificates/cert-codestorm.png" download="Divya_HL_CODESTORM_2026.png" class="btn btn-primary small">&#11015; Download</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>07.</span> Get In Touch</h2>
+        <p class="muted center reveal">I'm open to internships and entry-level opportunities. Let's connect!</p>
+        <div class="contact-grid reveal">
+          <a class="contact-card tilt" href="https://www.linkedin.com/in/divya-hl-702974377" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon linkedin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+            <b>LinkedIn</b>
+            <span>divya-hl-702974377</span>
+          </a>
+          <a class="contact-card tilt" href="https://github.com/divyahl098-divi" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon github" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+            <b>GitHub</b>
+            <span>divyahl098-divi</span>
+          </a>
+        </div>
+        <div class="center reveal btn-row" style="justify-content:center">
+          <a href="https://www.linkedin.com/in/divya-hl-702974377" target="_blank" rel="noopener noreferrer" class="social-btn linkedin">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <span>Connect on LinkedIn</span>
+          </a>
+          <a href="https://github.com/divyahl098-divi" target="_blank" rel="noopener noreferrer" class="social-btn github">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>View GitHub</span>
+          </a>
+          <a href="assets/Divya_HL_Resume.pdf" download="Divya_HL_Resume.pdf" class="btn btn-gold">&#11015; Download Resume</a>
+        </div>
+        <p class="muted center">Hassan, Karnataka, India</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>&copy; <span id="year"></span> Divya H.L. &middot; Designed &amp; built with HTML, CSS, JavaScript, jQuery &amp; Three.js</p></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate preview">
+    <button class="lb-nav prev" aria-label="Previous">&#8249;</button>
+    <button class="lb-nav next" aria-label="Next">&#8250;</button>
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <div class="lb-content">
+      <img src="" alt="Certificate" />
+      <div class="lb-bar">
+        <span id="lbCaption"></span>
+        <a id="lbDownload" class="btn btn-gold small" href="" download>&#11015; Download Certificate</a>
+      </div>
+    </div>
+  </div>
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/scene.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
+</body>
+</html>
